@@ -5,13 +5,13 @@ import Subscription from '../models/subscription.model.js';
 const require = createRequire(import.meta.url);
 const { serve } = require('@upstash/workflow/express');
 
-const REMINDERS = [7, 2, 1, 5];
+const REMINDERS = [7, 5, 2, 1];
 
 export const sendReminders = serve(async (context) => {
     const { subscriptionId } = context.requestPayload;
     const subscription = await fetchSubscription(context, subscriptionId);
 
-    if(!subscription || subscription.status != 'active') return;
+    if(!subscription || subscription.status != "active") return;
 
     const renewalDate = dayjs(subscription.renewalDate);
 
@@ -21,18 +21,20 @@ export const sendReminders = serve(async (context) => {
     };
 
     for(const daysBefore of REMINDERS){
-        const reminderDate = renewalDate.substract(daysBefore, 'day');
+        const reminderDate = renewalDate.subtract(daysBefore, 'day');
 
         // schedule reminder
 
         if(reminderDate.isAfter(dayjs())){
-            await sleepUntilReminder(context, label:)
+            await sleepUntilReminder(context, `Reminder ${daysBefore} days before`, reminderDate);
         }
+
+        await triggerReminder(context, `Reminder ${daysBefore} days before`)
     }
 });
 
 const fetchSubscription = async (context, subscriptionId) => {
-    return await context.run('get subscription', () => {
+    return await context.run('get subscription', async () => {
         return Subscription.findById(subscriptionId).populate('user', 'name email')
     })
 };

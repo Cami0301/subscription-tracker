@@ -13,7 +13,8 @@ export const {
     ARCJET_ENV, 
     ARCJET_KEY,
     QSTASH_URL,
-    QTASH_TOKEN,
+    QSTASH_TOKEN,
     QSTASH_CURRENT_SIGNING_KEY,
     QSTASH_NEXT_SIGNING_KEY,
+    SERVER_URL
  } = process.env
